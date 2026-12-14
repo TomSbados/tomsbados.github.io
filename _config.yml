@@ -4,3 +4,13 @@ theme: minima
 markdown: kramdown
 plugins:
   - jekyll-feed
+  - jekyll-seo-tag
+kramdown:
+  input: GFM
+  hard_wrap: false
+  math_engine: mathjax
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

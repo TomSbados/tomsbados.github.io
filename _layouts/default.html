@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+{% include head.html %}
+<body>
+  <main class="wrapper">
+    {% unless page.layout == 'home' %}
+      <nav><a href="{{ '/' | relative_url }}">← {{ site.title | escape }}</a></nav>
+    {% endunless %}
+    {{ content }}
+    <footer><a href="{{ '/feed.xml' | relative_url }}">RSS</a></footer>
+  </main>
+</body>
+</html>

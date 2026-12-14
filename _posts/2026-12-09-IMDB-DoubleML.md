@@ -68,7 +68,7 @@ From the correlational heatmap, we can see that correlation between genres is fa
 
 ### Cross Fitting
 
-Another important consideration is the handling of the error term, $\epsilon$. For our estimate to work, we need our models, $\{m, g\}$, to represent the actual information gained from $W$ rather than sample noise from overfitting.
+Another important consideration is the handling of the error term, $\epsilon$. For our estimate to work, we need our models, $$\{m, g\}$$, to represent the actual information gained from $W$ rather than sample noise from overfitting.
 
 We solve this by applying cross-fitting. We split our data into folds and only score data using models trained on the other folds. This solves overfitting because we are only scoring unseen data.
 
@@ -105,6 +105,7 @@ The data used comes from the daily [IMDB dataset](https://datasets.imdbws.com/) 
 |    | imdb_id   | original_language   | has_poster   | tmdb_genres                    | keywords                                                             |   budget | is_sequel_or_franchise   | release_date   | mpaa_rating   | is_theatrical_release   | top_cast                                                              |   cast_count | writers                                                         |
 |---:|:----------|:--------------------|:-------------|:-------------------------------|:---------------------------------------------------------------------|---------:|:-------------------------|:---------------|:--------------|:------------------------|:----------------------------------------------------------------------|-------------:|:----------------------------------------------------------------|
 |  0 | tt0056575 | en                  | True         | ['Comedy' 'Romance']           | ['new york city' 'romcom' 'blonde' 'travel' 'falling in love'        |      nan | False                    | 1962-06-14     | NR            | True                    | [{'id': 2638, 'name': 'Cary Grant', 'popularity': 1.8876}             |           23 | [{'id': 73944, 'name': 'Nate Monaster', 'popularity': 0.3362}   |
+
 </details>
 
 ### Fitting the Estimators

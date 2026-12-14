@@ -1,0 +1,88 @@
+:root {
+  --ink: #192d34;
+  --accent: #006e65;
+  --muted: #52656a;
+  --line: #cedbd7;
+}
+
+body {
+  background: #fafbf7;
+  color: var(--ink);
+  font: 1.125rem/1.7 Georgia, serif;
+}
+
+.wrapper {
+  width: min(92%, 960px);
+  padding: 0;
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+}
+
+a, a:visited { color: var(--accent); text-underline-offset: .2em; }
+a:hover, a:focus-visible { color: var(--ink); text-decoration: underline; }
+
+nav, footer, time, summary, .intro p, .post-meta, .post-content table {
+  font-family: system-ui, sans-serif;
+}
+
+nav, footer { padding: 1.5rem 0; font-size: .95rem; }
+footer { border-top: 1px solid var(--line); }
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(3rem, 9vw, 7rem) 0;
+  border-bottom: 2px solid var(--ink);
+}
+
+.intro h1, .post-title, .entry h2 {
+  font-weight: bold;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+  font-size: clamp(2.25rem, 7vw, 4.75rem);
+}
+
+.intro p, .entry p { margin: 0; color: var(--muted); }
+.intro svg { width: 20%; color: var(--accent); }
+.entry {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1rem;
+  padding: 3rem 0;
+}
+.entry + .entry { border-top: 1px solid var(--line); }
+.entry h2 { font-size: clamp(1.7rem, 4vw, 2.35rem); }
+.entry p { max-width: 62ch; }
+.entry time, .post-meta { color: var(--muted); font-size: .95rem; }
+.entry time { padding-top: .4rem; }
+
+.post-header, .post-content > :is(p, ul, ol, h2, h3, h4, blockquote) {
+  max-width: 720px;
+  margin-inline: auto;
+}
+.post-title { font-size: clamp(2rem, 6vw, 3.4rem); }
+.post-content :is(h2,h3,h4) { margin-top: 1.6em; line-height: 1.25; font-weight: bold; }
+.post-content :is(ul,ol) { padding-left: 1.4em; box-sizing: border-box; }
+.post-content img { display: block; margin: 2rem auto; }
+.post-content :is(pre, table, mjx-container[display]) {
+  overflow-x: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.post-content table { display: block; white-space: nowrap; font-size: .875rem; }
+.post-content :is(pre,code,.highlight) { background: #eef3f1; }
+.post-content pre { padding: 1rem; line-height: 1.5; }
+.post-content details {
+  margin: 1.25rem 0;
+  padding: .8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: white;
+}
+summary { cursor: pointer; color: var(--accent); font-size: 1rem; font-weight: 600; }
+details[open] summary { margin-bottom: 1rem; }
+
+@media (max-width: 640px) {
+  .intro svg { display: none; }
+  .entry { grid-template-columns: 1fr; gap: .5rem; padding: 2rem 0; }
+}
